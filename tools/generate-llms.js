@@ -103,9 +103,11 @@ function extractHelmetData(content, filePath, routes) {
   const description = cleanText(descMatch?.[1]);
   
   const fileName = path.basename(filePath, path.extname(filePath));
-  const url = routes.length && routes.has(fileName) 
+  const url = routes.size && routes.has(fileName)
     ? routes.get(fileName) 
     : generateFallbackUrl(fileName);
+
+  if (fileName === 'LegalPage') return null;
   
   return {
     url,
@@ -122,10 +124,10 @@ function generateFallbackUrl(fileName) {
 function generateLlmsTxt(pages) {
   const sortedPages = pages.sort((a, b) => a.title.localeCompare(b.title));
   const pageEntries = sortedPages.map(page => 
-    `- [${page.title}](${page.url}): ${page.description}`
+    `- [${page.title}](https://www.tabartore.com${page.url}): ${page.description}`
   ).join('\n');
   
-  return `## Pages\n${pageEntries}`;
+  return `# Tabartore Solutions\n\n> Tabartore Solutions Limited provides Oracle EBS R12 and Fusion consulting, data migration, enterprise AI, and full-stack development across Ireland, the UK, and Europe.\n\n## Key pages\n${pageEntries}\n- [Privacy](https://www.tabartore.com/privacy): Privacy information.\n- [Terms](https://www.tabartore.com/terms): Website terms.\n`;
 }
 
 function ensureDirectoryExists(dirPath) {

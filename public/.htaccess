@@ -1,5 +1,10 @@
 <IfModule mod_headers.c>
 
+# Advertise machine-readable alternatives on the homepage.
+<Files "index.html">
+Header set Link "</llms.txt>; rel=alternate; type=text/plain, </index.md>; rel=alternate; type=text/markdown"
+</Files>
+
 # HTML — no cache
 <FilesMatch "\.(html)$">
 Header set Cache-Control "no-cache, no-store, must-revalidate"
@@ -13,6 +18,14 @@ Header set Cache-Control "max-age=31536000, public, immutable"
 </IfModule>
 
 RewriteEngine On
+AddType text/markdown .md
+# Serve Markdown to agents that explicitly request it.
+RewriteCond %{REQUEST_URI} ^/$
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^$ index.md [L,T=text/markdown]
+
+# Let Apache return a real 404 for paths outside the client-side routes.
+RewriteRule ^(services|about|contact|privacy|terms|blog)/?$ index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+RewriteRule ^ - [R=404,L]
