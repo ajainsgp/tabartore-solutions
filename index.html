@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
 
   <link rel="canonical" href="https://www.tabartore.com/" />
+  <link rel="alternate" type="text/markdown" href="https://www.tabartore.com/index.md" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -21,6 +22,26 @@
     content="oracle consulting, oracle ebs, ebs r12, oracle fusion, oracle data migration, gen ai, full stack development, oracle freelance consultant" />
 
   <meta name="author" content="Tabartore Solutions" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"Organization","@id":"https://www.tabartore.com/#organization","name":"Tabartore Solutions Limited","url":"https://www.tabartore.com/","logo":"https://horizons-cdn.hostinger.com/a14be0c0-7113-4bf7-8616-d2ee185ce4b9/f2975c139dfc93f0754e5e457b4b3144.png","email":"info@tabartore.com","address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"},"sameAs":["https://www.linkedin.com/company/tabartore-solutions"],"contactPoint":{"@type":"ContactPoint","contactType":"Business inquiries","email":"info@tabartore.com","url":"https://www.tabartore.com/contact"},"knowsAbout":["Oracle E-Business Suite R12","Oracle Fusion Cloud","Oracle data migration","Oracle APEX","Enterprise AI","Full-stack development"]},
+      {"@type":"WebSite","@id":"https://www.tabartore.com/#website","url":"https://www.tabartore.com/","name":"Tabartore Solutions","publisher":{"@id":"https://www.tabartore.com/#organization"},"inLanguage":"en"},
+      {"@type":"ProfessionalService","@id":"https://www.tabartore.com/#service","name":"Tabartore Solutions Limited","url":"https://www.tabartore.com/","description":"Oracle EBS R12 and Fusion consulting, data migration, enterprise AI, and full-stack development for mission-critical projects.","provider":{"@id":"https://www.tabartore.com/#organization"},"areaServed":["Ireland","United Kingdom","Europe"]}
+    ]
+  }
+  </script>
+  <script>
+    if (navigator.modelContext?.registerTool) {
+      navigator.modelContext.registerTool({
+        name: "contact_tabartore",
+        description: "Get the contact details for Tabartore Solutions business inquiries.",
+        inputSchema: { type: "object", properties: {}, additionalProperties: false },
+        execute: async () => ({ email: "info@tabartore.com", contactUrl: "https://www.tabartore.com/contact" })
+      });
+    }
+  </script>
 
   <meta property="og:title" content="Oracle EBS R12 & Fusion Data Migration | Tabartore" />
   <meta property="og:description"
@@ -43,7 +64,7 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><main><h1>Oracle EBS R12, Fusion and AI Consulting</h1><p>Tabartore Solutions provides Oracle consulting, data migration and enterprise AI services across Ireland, the UK and Europe.</p><p><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:info@tabartore.com">info@tabartore.com</a></p></main></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

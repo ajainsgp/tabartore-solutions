@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -7,6 +7,7 @@ import HomePage from '@/pages/HomePage';
 import ServicesPage from '@/pages/ServicesPage';
 import AboutPage from '@/pages/AboutPage';
 import ContactPage from '@/pages/ContactPage';
+import LegalPage from '@/pages/LegalPage';
 import { Toaster } from '@/components/ui/toaster';
 
 function BlogRedirect() {
@@ -39,6 +40,9 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/blog" element={<BlogRedirect />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<LegalPage />} />
+            <Route path="/terms" element={<LegalPage />} />
+            <Route path="*" element={<main className="container mx-auto px-4 py-24"><h1 className="text-4xl font-bold">Page not found</h1><p className="mt-4">The page you requested could not be found.</p><Link className="mt-6 inline-block text-blue-700 underline" to="/">Return home</Link></main>} />
           </Routes>
         </main>
         <Footer />

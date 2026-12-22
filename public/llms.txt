@@ -1,3 +1,13 @@
-## Pages
-- [Contact Tabartore Solutions | Oracle Consulting Support](/contact): Contact Tabartore Solutions for Oracle, AI, and data migration consulting. Serving clients in the UK, Ireland, and Europe.
-- [Oracle Consulting & AI Solutions | Tabartore Solutions Limited](/home): Expert Oracle consulting, AI solutions, and data migration services for mission-critical projects in the UK, Ireland, and Europe. 15+ years experience.
+# Tabartore Solutions
+
+> Tabartore Solutions Limited provides Oracle EBS R12 and Fusion consulting, data migration, enterprise AI, and full-stack development across Ireland, the UK, and Europe.
+
+## Key pages
+- [Home](https://www.tabartore.com/): Oracle, data migration and AI consulting.
+- [About](https://www.tabartore.com/about): Company background and expertise.
+- [Services](https://www.tabartore.com/services): Consulting and technology services.
+- [Contact](https://www.tabartore.com/contact): Business inquiries by email or contact form.
+
+## Legal
+- [Privacy](https://www.tabartore.com/privacy): Privacy information.
+- [Terms](https://www.tabartore.com/terms): Website terms.
