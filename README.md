@@ -11,7 +11,25 @@ This repository contains the public Tabartore Solutions website. It is a React s
 - Package manager: npm (`package-lock.json` is committed)
 - Routing and static-host rules: `public/.htaccess`
 
-## Deploy from GitHub to Hostinger Web App
+## Option 1: Automatic deployment with the existing GitHub Actions workflow
+
+This is the first option to check because the repository already contains [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). It deploys the production build to Hostinger by FTP whenever code is pushed to `main`. Merging a branch into `main` triggers it when the merge updates `main`.
+
+Before relying on it, confirm the following in GitHub:
+
+1. Open the repository’s **Settings → Secrets and variables → Actions** and add these repository secrets with values from your Hostinger FTP setup:
+   - `FTP_SERVER`
+   - `FTP_USERNAME`
+   - `FTP_PASSWORD`
+   - `FTP_PORT`
+2. Confirm the workflow’s `server-dir: ./` corresponds to the website’s live document root for that FTP account (commonly `public_html`). If the FTP account starts in a different directory, update `server-dir` in `deploy.yml` to the correct path.
+3. Make sure the workflow is present on `main` and GitHub Actions is enabled for the repository.
+4. Merge a change into `main` (or push directly to `main`), then open the repository’s **Actions** tab and confirm **Deploy to Hostinger** finishes successfully.
+5. Visit the live website and check the pages and public files listed below. A failed workflow must be fixed and rerun before the change is live.
+
+The workflow installs dependencies, runs `npm run build`, and uploads `dist/` using FTP. You do not need to configure Hostinger’s separate Git deployment integration for this workflow. Continue using this path for future releases if the FTP workflow is working as expected.
+
+## Option 2: Deploy from GitHub to Hostinger Web App
 
 Use this option for Git-based deployments and automatic redeployment after pushes. Hostinger’s current setup supports Vite web apps and lets you choose a repository, branch, build command, and output directory.
 
@@ -35,7 +53,7 @@ Use this option for Git-based deployments and automatic redeployment after pushe
 
 Hostinger changes its hPanel labels occasionally. Its current guides are [Deploy a Node.js web app](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/) and [Git deployment for PHP/HTML websites](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/). The Node.js Web App flow is the Git-based flow intended for this Vite project.
 
-## Deploy to regular Hostinger web hosting by uploading the build
+## Option 3: Deploy to regular Hostinger web hosting by uploading the build
 
 Use this option if the domain is already set up as a regular static/PHP website and you do not want to convert it into a Web App.
 
